@@ -29,6 +29,7 @@ p{margin:6px 0 0}.mut{color:#5F6B78;font-size:14px}
 .go:focus-visible{outline:3px solid #7FB3C0;outline-offset:2px}
 .note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF6E5;color:#8A4B08;font-size:14px}
 .note button{font:inherit;font-weight:700;color:inherit;background:#fff;border:1px solid currentColor;border-radius:8px;padding:6px 12px;margin-top:8px;cursor:pointer}
+.ov{width:100%;max-width:1200px;margin-top:28px}.ov h2{font-size:20px;color:#0F4C5C;margin:0 0 10px}.ov img{display:block;width:100%;height:auto;border:1px solid #DFE3E8;border-radius:16px}
 </style></head><body>
 <main><img class="top" src="og.png" width="1200" height="630" alt="">
 <div class="in"><h1>DSS DESK</h1><p>SOXL 동적파도타기 주문 시스템</p>
@@ -36,6 +37,7 @@ p{margin:6px 0 0}.mut{color:#5F6B78;font-size:14px}
 <div class="note" id="kakao" hidden>카카오톡 안에서는 구글 로그인이 막힐 수 있어, 버튼을 누르면 인터넷 앱(크롬, 사파리 등)으로 엽니다. 열리지 않으면 아래 버튼으로 주소를 복사해 인터넷 앱에 붙여 넣으세요.<br><button id="copy">주소 복사</button></div>
 <p class="mut" style="margin-top:16px">구글 계정으로 로그인합니다. 처음이면 가입 신청을 하고, 관리자가 승인하면 쓸 수 있습니다.</p>
 </div></main>
+<section class="ov"><h2>한눈에 보기</h2><picture><source media="(max-width:700px)" srcset="overview.png"><img src="overview_pc.png" loading="lazy" alt="DSS DESK 화면 안내: BOARD, RECORD, 수익, 출금내역, 백테스트, 매뉴얼과 알림, 자동매매, 여러 계좌, 구글 시트에서 이어하기" onerror="this.closest('section').remove()"></picture></section>
 <script>
 // 공유용 앱의 웹 앱 주소 (/exec 로 끝나는 주소). 앱 주소가 바뀌면 이 한 줄만 고칩니다
 const APP = 'https://script.google.com/macros/s/AKfycbyemaRNi9Io9sPLxowIg64_uk33E3_RVMptFTGDm6z9puziKB48lOD4nFI4q_Hq1HEjVQ/exec';
