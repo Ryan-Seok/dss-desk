@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>DSS DESK</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SOXL 동적파도타기 주문 시스템">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F4C5C">
+<!-- 카카오톡 미리보기. 깃허브아이디 두 곳을 실제 아이디로 바꿉니다 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DSS DESK">
+<meta property="og:title" content="DSS DESK">
+<meta property="og:description" content="SOXL 동적파도타기 주문 시스템">
+<meta property="og:url" content="https://Ryan-Seok.github.io/dss-desk/">
+<meta property="og:image" content="https://Ryan-Seok.github.io/dss-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&text=DSS%20DESK&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#F2F4F6;color:#1C2733;font:16px/1.6 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all}
+main{width:100%;max-width:440px;background:#fff;border:1px solid #DFE3E8;border-radius:16px;overflow:hidden}
+.top{display:block;width:100%;height:auto}
+.in{padding:24px}
+h1{font:italic 800 32px/1.2 'Exo 2','Pretendard Variable',Pretendard,sans-serif;letter-spacing:.03em;color:#0F4C5C;margin:0}
+p{margin:6px 0 0}.mut{color:#5F6B78;font-size:14px}
+.go{display:block;width:100%;margin:22px 0 0;padding:14px;border-radius:10px;background:#0F4C5C;color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
+.go:focus-visible{outline:3px solid #7FB3C0;outline-offset:2px}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#FFF6E5;color:#8A4B08;font-size:14px}
+.note button{font:inherit;font-weight:700;color:inherit;background:#fff;border:1px solid currentColor;border-radius:8px;padding:6px 12px;margin-top:8px;cursor:pointer}
+</style></head><body>
+<main><img class="top" src="og.png" width="1200" height="630" alt="">
+<div class="in"><h1>DSS DESK</h1><p>SOXL 동적파도타기 주문 시스템</p>
+<a class="go" id="go" href="#">DSS DESK 열기</a>
+<div class="note" id="kakao" hidden>카카오톡 안에서는 구글 로그인이 막힐 수 있어, 버튼을 누르면 인터넷 앱(크롬, 사파리 등)으로 엽니다. 열리지 않으면 아래 버튼으로 주소를 복사해 인터넷 앱에 붙여 넣으세요.<br><button id="copy">주소 복사</button></div>
+<p class="mut" style="margin-top:16px">구글 계정으로 로그인합니다. 처음이면 가입 신청을 하고, 관리자가 승인하면 쓸 수 있습니다.</p>
+</div></main>
+<script>
+// 공유용 앱의 웹 앱 주소 (/exec 로 끝나는 주소). 앱 주소가 바뀌면 이 한 줄만 고칩니다
+const APP = 'https://script.google.com/macros/s/AKfycbyemaRNi9Io9sPLxowIg64_uk33E3_RVMptFTGDm6z9puziKB48lOD4nFI4q_Hq1HEjVQ/exec';
+
+const go = document.getElementById('go'), copy = document.getElementById('copy');
+if (APP.startsWith('https://script.google.com/')) go.href = APP;
+else go.onclick = e => { e.preventDefault(); alert('아직 앱 주소가 등록되지 않았습니다.'); };
+if (/KAKAOTALK/i.test(navigator.userAgent)) {
+  document.getElementById('kakao').hidden = false;
+  if (go.href === APP) go.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(APP);
+  copy.onclick = async () => {
+    const url = location.href.split('#')[0];
+    try { await navigator.clipboard.writeText(url); copy.textContent = '복사했습니다'; }
+    catch (e) { prompt('아래 주소를 길게 눌러 복사하세요.', url); }
+  };
+}
+</script></body></html>
